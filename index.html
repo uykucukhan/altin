@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Altın Fiyatları</title>
+<style>
+    .fiyat{transition:background 0.5s;padding:2px 6px;border-radius:6px}
+.yukseldi{background:#1a7a2e;color:white}
+.dustu{background:#b01a1a;color:white}
+#bar-kutu{position:fixed;top:0;left:0;width:100%;height:3px;background:#333}
+#bar{height:100%;width:100%;background:gold}
+.satir{transition:opacity 0.3s}
+body{font-family:Arial;background:#111;color:white;text-align:center;padding:30px}
+.satir{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+.kutu{background:#222;padding:20px;width:360px;border-radius:15px}
+.fiyat{color:gold;font-weight:bold}
+table{width:100%} td{padding:8px;text-align:left}
+</style>
+</head>
+<body>
+<div id="bar-kutu"><div id="bar"></div></div>
+<div class="satir">
+
+<div class="kutu"><h2>Dünya Katılım</h2><table>
+<tr><td></td><td>Alış</td><td>Satış</td></tr>
+<tr><td>Has Altın</td><td class="fiyat" id="d1-a">...</td><td class="fiyat" id="d1-s">...</td></tr>
+<tr><td>50-100 Gram</td><td class="fiyat" id="d2-a">...</td><td class="fiyat" id="d2-s">...</td></tr>
+<tr><td>5-10-20 Gram</td><td class="fiyat" id="d3-a">...</td><td class="fiyat" id="d3-s">...</td></tr>
+</table></div>
+
+<div class="kutu"><h2>Kıvanç Kuyumculuk</h2><table>
+<tr><td></td><td>Alış</td><td>Satış</td></tr>
+<tr><td>Has Altın</td><td class="fiyat" id="k1-a">...</td><td class="fiyat" id="k1-s">...</td></tr>
+<tr><td>50-100 Gram</td><td class="fiyat" id="k2-a">...</td><td class="fiyat" id="k2-s">...</td></tr>
+<tr><td>5-10-20 Gram</td><td class="fiyat" id="k3-a">...</td><td class="fiyat" id="k3-s">...</td></tr>
+</table></div>
+
+<div class="kutu"><h2>Mayda Gold</h2><table>
+<tr><td></td><td>Alış</td><td>Satış</td></tr>
+<tr><td>Has Altın</td><td class="fiyat" id="m1-a">...</td><td class="fiyat" id="m1-s">...</td></tr>
+<tr><td>50-100 Gram</td><td class="fiyat" id="m2-a">...</td><td class="fiyat" id="m2-s">...</td></tr>
+<tr><td>5-10-20 Gram</td><td class="fiyat" id="m3-a">...</td><td class="fiyat" id="m3-s">...</td></tr>
+</table></div>
+
+</div>
+
+<script>
+let f=n=>n.toLocaleString("tr-TR");
+let onceki={};
+let yaz=(id,u)=>{
+  [["a",u.alis],["s",u.satis]].forEach(([tip,deger])=>{
+    let el=document.getElementById(id+"-"+tip);
+    let anahtar=id+"-"+tip;
+    if(onceki[anahtar]!==undefined){
+      el.classList.remove("yukseldi","dustu");
+      if(deger>onceki[anahtar]) el.classList.add("yukseldi");
+      if(deger<onceki[anahtar]) el.classList.add("dustu");
+    }
+    onceki[anahtar]=deger;
+    el.textContent=f(deger);
+  });
+};
+
+function guncelle(){
+    let bar=document.getElementById("bar");
+bar.style.transition="none";
+bar.style.width="100%";
+bar.offsetWidth;
+bar.style.transition="width 10s linear";
+bar.style.width="0%";
+let satir=document.querySelector(".satir");
+satir.style.opacity="0.3";
+setTimeout(()=>{satir.style.opacity="1";},300);
+  fetch("/api/dunya").then(r=>r.json()).then(d=>{yaz("d1",d);yaz("d2",d);yaz("d3",d);});
+  fetch("/api/kivanc").then(r=>r.json()).then(d=>{yaz("k1",d.HAS);yaz("k2",d.GRAM_50_100);yaz("k3",d.GRAM_5_10_20);});
+  fetch("/api/mayda").then(r=>r.json()).then(d=>{
+    yaz("m1",d["HAS Has Altın"]);
+    yaz("m2",d["GRAM ALTIN 50-100 lük"]);
+    yaz("m3",d["GRAM ALTIN 5-10-20Lik"]);
+  });
+  console.log("güncellendi", new Date().toLocaleTimeString());
+}
+
+guncelle();
+setInterval(guncelle, 10000);
+</script>
+</body>
+</html>
