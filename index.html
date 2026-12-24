@@ -72,10 +72,10 @@ let yaz=(id,u)=>{
   [["a",u.alis],["s",u.satis]].forEach(([tip,deger])=>{
     let el=document.getElementById(id+"-"+tip);
     let anahtar=id+"-"+tip;
-    if(onceki[anahtar]!==undefined){
-      el.classList.remove("yukseldi","dustu");
-      if(deger>onceki[anahtar]) el.classList.add("yukseldi");
-      if(deger<onceki[anahtar]) el.classList.add("dustu");
+   el.classList.remove("yukari","asagi","sabit");
+if(deger>onceki[anahtar]) el.classList.add("yukari");
+else if(deger<onceki[anahtar]) el.classList.add("asagi");
+else el.classList.add("sabit");
     }
     onceki[anahtar]=deger;
     el.textContent=f(deger);
