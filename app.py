@@ -31,6 +31,20 @@ def mayda():
         anahtar = u["adi"] + " " + u["aciklama"]
         sonuc[anahtar] = {"alis": float(u["alis"]), "satis": float(u["satis"])}
     return jsonify(sonuc)
+@app.route("/manifest.json")
+def manifest():
+    return jsonify(
+        name="Altın Fiyatları",
+        short_name="Altın",
+        start_url="/",
+        display="standalone",
+        background_color="#111111",
+        theme_color="#111111",
+        icons=[{"src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}],
+    )
 
+@app.route("/icon.png")
+def icon():
+    return send_file("icon.png", mimetype="image/png")
 if __name__ == "__main__":
     app.run(debug=True)
