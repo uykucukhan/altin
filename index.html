@@ -91,7 +91,7 @@ bar.style.width="0%";
 let satir=document.querySelector(".satir");
 satir.style.opacity="0.3";
 setTimeout(()=>{satir.style.opacity="1";},300);
-      fetch("veri.json?t=" + Date.now()).then(r=>r.json()).then(v=>{
+          function uygula(v){
         let d = v.dunya;
         yaz("d1",d);yaz("d2",d);yaz("d3",d);
         d = v.kivanc;
@@ -100,7 +100,13 @@ setTimeout(()=>{satir.style.opacity="1";},300);
         yaz("m1",d["HAS Has Altın"]);
         yaz("m2",d["GRAM ALTIN 50-100 lük"]);
         yaz("m3",d["GRAM ALTIN 5-10-20Lik"]);
-    });
+    }
+    if (location.hostname.includes("onrender")) {
+        Promise.all(["/api/dunya","/api/kivanc","/api/mayda"].map(u=>fetch(u).then(r=>r.json())))
+            .then(a=>uygula({dunya:a[0], kivanc:a[1], mayda:a[2]}));
+    } else {
+        fetch("veri.json?t=" + Date.now()).then(r=>r.json()).then(uygula);
+    }
   console.log("güncellendi", new Date().toLocaleTimeString());
 }
 
