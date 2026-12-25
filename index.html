@@ -91,13 +91,16 @@ bar.style.width="0%";
 let satir=document.querySelector(".satir");
 satir.style.opacity="0.3";
 setTimeout(()=>{satir.style.opacity="1";},300);
-  fetch("/api/dunya").then(r=>r.json()).then(d=>{yaz("d1",d);yaz("d2",d);yaz("d3",d);});
-  fetch("/api/kivanc").then(r=>r.json()).then(d=>{yaz("k1",d.HAS);yaz("k2",d.GRAM_50_100);yaz("k3",d.GRAM_5_10_20);});
-  fetch("/api/mayda").then(r=>r.json()).then(d=>{
-    yaz("m1",d["HAS Has Altın"]);
-    yaz("m2",d["GRAM ALTIN 50-100 lük"]);
-    yaz("m3",d["GRAM ALTIN 5-10-20Lik"]);
-  });
+      fetch("veri.json?t=" + Date.now()).then(r=>r.json()).then(v=>{
+        let d = v.dunya;
+        yaz("d1",d);yaz("d2",d);yaz("d3",d);
+        d = v.kivanc;
+        yaz("k1",d.HAS);yaz("k2",d.GRAM_50_100);yaz("k3",d.GRAM_5_10_20);
+        d = v.mayda;
+        yaz("m1",d["HAS Has Altın"]);
+        yaz("m2",d["GRAM ALTIN 50-100 lük"]);
+        yaz("m3",d["GRAM ALTIN 5-10-20Lik"]);
+    });
   console.log("güncellendi", new Date().toLocaleTimeString());
 }
 
