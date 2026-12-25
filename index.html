@@ -104,8 +104,11 @@ setTimeout(()=>{satir.style.opacity="1";},300);
     if (location.hostname.includes("onrender")) {
         Promise.all(["/api/dunya","/api/kivanc","/api/mayda"].map(u=>fetch(u).then(r=>r.json())))
             .then(a=>uygula({dunya:a[0], kivanc:a[1], mayda:a[2]}));
-    } else {
-        fetch("veri.json?t=" + Date.now()).then(r=>r.json()).then(uygula);
+        } else {
+        fetch("https://altin.mustafa-yavuzz.workers.dev?t=" + Date.now())
+            .then(r => { if (!r.ok) throw 0; return r.json(); })
+            .then(uygula)
+            .catch(() => fetch("veri.json?t=" + Date.now()).then(r=>r.json()).then(uygula));
     }
   console.log("güncellendi", new Date().toLocaleTimeString());
 }
